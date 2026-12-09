@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+
+# sistema operacional / editores
+.DS_Store
+Thumbs.db
+*.log
