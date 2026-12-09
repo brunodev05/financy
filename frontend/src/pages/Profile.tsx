@@ -1,5 +1,6 @@
 import { useMutation } from '@apollo/client/react'
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Mail, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { z } from 'zod'
@@ -81,7 +82,7 @@ export function Profile() {
           ) : (
             <span
               aria-hidden
-              className="flex size-16 items-center justify-center rounded-full bg-brand-soft text-xl font-semibold text-brand"
+              className="flex size-16 items-center justify-center rounded-full bg-brand-light text-xl font-semibold text-brand"
             >
               {getInitials(user?.name ?? '')}
             </span>
@@ -106,7 +107,12 @@ export function Profile() {
           {formError ? <ErrorState message={formError} /> : null}
 
           <Field label="Nome" htmlFor="name" error={errors.name?.message}>
-            <Input id="name" aria-invalid={Boolean(errors.name)} {...register('name')} />
+            <Input
+              id="name"
+              icon={UserRound}
+              aria-invalid={Boolean(errors.name)}
+              {...register('name')}
+            />
           </Field>
 
           <Field
@@ -124,7 +130,7 @@ export function Profile() {
           </Field>
 
           <Field label="E-mail" htmlFor="email" hint="O e-mail de acesso nao pode ser alterado.">
-            <Input id="email" value={user?.email ?? ''} disabled readOnly />
+            <Input id="email" icon={Mail} value={user?.email ?? ''} disabled readOnly />
           </Field>
 
           <div className="mt-2 flex items-center justify-between gap-3">

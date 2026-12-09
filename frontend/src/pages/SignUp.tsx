@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Lock, Mail, UserRound } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link, Navigate } from 'react-router-dom'
@@ -69,6 +70,7 @@ export function SignUp() {
         <Field label="Nome" htmlFor="name" error={errors.name?.message}>
           <Input
             id="name"
+            icon={UserRound}
             autoComplete="name"
             placeholder="Como podemos te chamar?"
             aria-invalid={Boolean(errors.name)}
@@ -80,6 +82,7 @@ export function SignUp() {
           <Input
             id="email"
             type="email"
+            icon={Mail}
             autoComplete="email"
             placeholder="voce@email.com"
             aria-invalid={Boolean(errors.email)}
@@ -91,6 +94,7 @@ export function SignUp() {
           <Input
             id="password"
             type="password"
+            icon={Lock}
             autoComplete="new-password"
             placeholder="Minimo de 6 caracteres"
             aria-invalid={Boolean(errors.password)}
@@ -106,6 +110,7 @@ export function SignUp() {
           <Input
             id="confirmPassword"
             type="password"
+            icon={Lock}
             autoComplete="new-password"
             placeholder="Repita a senha"
             aria-invalid={Boolean(errors.confirmPassword)}

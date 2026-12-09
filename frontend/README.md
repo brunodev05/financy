@@ -84,7 +84,9 @@ src/
 
 ## Notas de implementação
 
-- **Tema em um lugar só.** Todas as cores, fontes e raios ficam no bloco `@theme` de `src/index.css`. Trocar a paleta não exige tocar em nenhum componente.
+- **Tema em um lugar só.** Todas as cores, fontes e raios do Style Guide ficam no bloco `@theme` de `src/index.css`: marca, grayscale, feedback e a paleta de tags. Trocar a paleta não exige tocar em nenhum componente.
+- **Fiel ao Style Guide.** Tipografia em **Inter**, ícones da **Lucide** e logo a partir do SVG oficial. Os componentes de Input, Select, Button (Label e Icon), Link e Tag seguem os estados definidos no guia.
+- **Cores de categoria.** A categoria guarda só a cor base; o par claro/escuro do badge sai de `lib/palette.ts`. Cores escolhidas no seletor livre caem num fallback translúcido.
 - **Valores em centavos.** A API trabalha com inteiros; a conversão para reais acontece só em `lib/format.ts`.
 - **Sessão.** O token fica no `localStorage` e é injetado pelo Apollo em todo request. Se a API responde `UNAUTHENTICATED`, a sessão é derrubada e o app volta para a tela de login.
 - **Formulários nos modais.** O Radix desmonta o conteúdo do `Dialog` ao fechar, então cada abertura monta o formulário já com os valores certos — sem `useEffect` para resetar.

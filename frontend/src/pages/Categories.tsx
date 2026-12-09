@@ -110,11 +110,10 @@ export function Categories() {
                   }}
                   trigger={
                     <Button
-                      variant="ghost"
+                      variant="ghost-danger"
                       size="icon"
                       type="button"
                       aria-label={`Excluir ${category.name}`}
-                      className="hover:text-danger"
                     >
                       <Trash2 />
                     </Button>

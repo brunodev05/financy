@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import { Lock, Mail } from 'lucide-react'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { Link } from 'react-router-dom'
@@ -61,6 +62,7 @@ export function SignIn() {
           <Input
             id="email"
             type="email"
+            icon={Mail}
             autoComplete="email"
             placeholder="voce@email.com"
             aria-invalid={Boolean(errors.email)}
@@ -72,6 +74,7 @@ export function SignIn() {
           <Input
             id="password"
             type="password"
+            icon={Lock}
             autoComplete="current-password"
             placeholder="Sua senha"
             aria-invalid={Boolean(errors.password)}

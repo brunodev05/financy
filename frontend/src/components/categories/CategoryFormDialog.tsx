@@ -18,21 +18,8 @@ import {
 } from '@/graphql/operations'
 import type { Category } from '@/graphql/types'
 import { getErrorMessage } from '@/lib/graphql-error'
+import { DEFAULT_TAG_COLOR, TAG_COLORS } from '@/lib/palette'
 import { cn } from '@/lib/utils'
-
-/** Paleta sugerida; o usuario tambem pode escolher qualquer cor no seletor. */
-const PRESET_COLORS = [
-  '#16A34A',
-  '#4F6AF0',
-  '#8B5CF6',
-  '#F97316',
-  '#EC4899',
-  '#EAB308',
-  '#0EA5E9',
-  '#DC2626',
-]
-
-const DEFAULT_COLOR = '#16A34A'
 
 const categorySchema = z.object({
   name: z.string().trim().min(1, 'Informe o nome da categoria.').max(40, 'O nome e muito longo.'),
@@ -85,7 +72,7 @@ function CategoryFields({
     resolver: zodResolver(categorySchema),
     defaultValues: {
       name: category?.name ?? '',
-      color: category?.color ?? DEFAULT_COLOR,
+      color: category?.color ?? DEFAULT_TAG_COLOR.base,
     },
   })
 
@@ -134,11 +121,11 @@ function CategoryFields({
           <div className="flex flex-col gap-2">
             <Label>Cor</Label>
             <div className="flex flex-wrap items-center gap-2">
-              {PRESET_COLORS.map((color) => (
+              {TAG_COLORS.map(({ label, base: color }) => (
                 <button
                   key={color}
                   type="button"
-                  aria-label={`Selecionar a cor ${color}`}
+                  aria-label={`Selecionar a cor ${label}`}
                   aria-pressed={field.value.toUpperCase() === color}
                   onClick={() => field.onChange(color)}
                   className={cn(

@@ -1,36 +1,76 @@
 @import 'tailwindcss';
 
 /*
- * Tokens do tema.
+ * Tokens do tema, retirados do Style Guide do layout.
  * Toda a identidade visual do Financy vive aqui: trocando estes valores a
  * aplicacao inteira acompanha, sem precisar mexer em componente nenhum.
  */
 @theme {
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
-  /* superficies */
-  --color-background: #f4f4f5;
+  /* ----------------------------- marca ----------------------------- */
+  --color-brand: #1f6f43; /* brand-base */
+  --color-brand-dark: #124b2b;
+  --color-brand-light: #e0fae9; /* green-light */
+
+  /* --------------------------- grayscale --------------------------- */
+  --color-gray-800: #111827;
+  --color-gray-700: #374151;
+  --color-gray-600: #4b5563;
+  --color-gray-500: #6b7280;
+  --color-gray-400: #9ca3af;
+  --color-gray-300: #d1d5db;
+  --color-gray-200: #e5e7eb;
+  --color-gray-100: #f8f9fa;
+
+  /* ---------------------- papeis na interface ---------------------- */
+  --color-background: #f8f9fa; /* gray-100 */
   --color-surface: #ffffff;
-  --color-surface-hover: #fafafa;
-  --color-border: #e9e9ec;
+  --color-surface-hover: #f8f9fa;
+  --color-border: #e5e7eb; /* gray-200 */
+  --color-border-strong: #d1d5db; /* gray-300 */
+  --color-foreground: #111827; /* gray-800 */
+  --color-muted: #6b7280; /* gray-500 */
+  --color-subtle: #9ca3af; /* gray-400 */
 
-  /* texto */
-  --color-foreground: #18181b;
-  --color-muted: #8e8e99;
+  /* ---------------------------- feedback --------------------------- */
+  --color-danger: #ef4444;
+  --color-success: #19ad70;
 
-  /* marca */
-  --color-brand: #16a34a;
-  --color-brand-hover: #15803d;
-  --color-brand-soft: #16a34a14;
+  /* entrada e saida de dinheiro */
+  --color-income: #19ad70;
+  --color-expense: #ef4444;
 
-  /* semanticas */
-  --color-income: #16a34a;
-  --color-income-soft: #dcfce7;
-  --color-expense: #dc2626;
-  --color-expense-soft: #fee2e2;
-  --color-danger: #dc2626;
+  /* ------------------- paleta das tags/categorias ------------------ */
+  --color-blue-dark: #1d4ed8;
+  --color-blue-base: #2563eb;
+  --color-blue-light: #dbeafe;
 
-  --radius-card: 0.875rem;
+  --color-purple-dark: #7e22ce;
+  --color-purple-base: #9333ea;
+  --color-purple-light: #f3e8ff;
+
+  --color-pink-dark: #be185d;
+  --color-pink-base: #db2777;
+  --color-pink-light: #fce7f3;
+
+  --color-red-dark: #b91c1c;
+  --color-red-base: #dc2626;
+  --color-red-light: #fee2e2;
+
+  --color-orange-dark: #c2410c;
+  --color-orange-base: #ea580c;
+  --color-orange-light: #ffedd5;
+
+  --color-yellow-dark: #a16207;
+  --color-yellow-base: #ca8a04;
+  --color-yellow-light: #f7f3ca;
+
+  --color-green-dark: #15803d;
+  --color-green-base: #16a34a;
+  --color-green-light: #e0fae9;
+
+  --radius-card: 0.75rem;
 }
 
 @layer base {
@@ -54,7 +94,7 @@
 
 @utility scrollbar-thin {
   scrollbar-width: thin;
-  scrollbar-color: var(--color-border) transparent;
+  scrollbar-color: var(--color-border-strong) transparent;
 }
 
 /* Rotulo pequeno em caixa alta usado nos titulos dos cards. */

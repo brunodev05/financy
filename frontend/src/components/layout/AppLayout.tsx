@@ -58,7 +58,7 @@ export function AppLayout() {
               ) : (
                 <span
                   aria-hidden
-                  className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand"
+                  className="flex size-9 items-center justify-center rounded-full bg-brand-light text-sm font-semibold text-brand"
                 >
                   {getInitials(user?.name ?? '')}
                 </span>

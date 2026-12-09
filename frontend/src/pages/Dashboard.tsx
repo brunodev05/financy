@@ -45,21 +45,21 @@ export function Dashboard() {
       value: totalQuery.data?.summary.balance ?? 0,
       icon: Wallet,
       tone: (totalQuery.data?.summary.balance ?? 0) < 0 ? 'text-expense' : 'text-foreground',
-      iconTone: 'bg-brand-soft text-brand',
+      iconTone: 'bg-brand-light text-brand',
     },
     {
       label: 'Receitas do mes',
       value: monthQuery.data?.summary.income ?? 0,
       icon: ArrowUpCircle,
       tone: 'text-foreground',
-      iconTone: 'bg-income-soft text-income',
+      iconTone: 'bg-green-light text-income',
     },
     {
       label: 'Despesas do mes',
       value: monthQuery.data?.summary.expense ?? 0,
       icon: ArrowDownCircle,
       tone: 'text-foreground',
-      iconTone: 'bg-expense-soft text-expense',
+      iconTone: 'bg-red-light text-expense',
     },
   ]
 

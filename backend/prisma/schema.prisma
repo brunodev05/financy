@@ -25,7 +25,7 @@ model User {
 model Category {
   id        String   @id @default(uuid())
   name      String
-  color     String   @default("#8B5CF6")
+  color     String   @default("#16A34A")
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 

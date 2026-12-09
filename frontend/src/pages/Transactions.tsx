@@ -102,19 +102,13 @@ export function Transactions() {
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="flex flex-col gap-1.5">
             <Label htmlFor="search">Buscar</Label>
-            <div className="relative">
-              <Search
-                className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
-                aria-hidden
-              />
-              <Input
-                id="search"
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
-                placeholder="Buscar pela descricao"
-                className="pl-9"
-              />
-            </div>
+            <Input
+              id="search"
+              icon={Search}
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Buscar pela descricao"
+            />
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -128,8 +122,8 @@ export function Transactions() {
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value={ALL}>Todos</SelectItem>
-                <SelectItem value="INCOME">Receitas</SelectItem>
-                <SelectItem value="EXPENSE">Despesas</SelectItem>
+                <SelectItem value="INCOME">Entradas</SelectItem>
+                <SelectItem value="EXPENSE">Saidas</SelectItem>
               </SelectContent>
             </Select>
           </div>

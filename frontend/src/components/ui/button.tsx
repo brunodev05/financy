@@ -5,20 +5,24 @@ import type { ComponentProps } from 'react'
 
 import { cn } from '@/lib/utils'
 
+/* Variantes e tamanhos seguem os componentes Label Button e Icon Button do Style Guide. */
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-4 [&_svg]:shrink-0',
   {
     variants: {
       variant: {
-        primary: 'bg-brand text-white hover:bg-brand-hover',
-        secondary: 'bg-surface text-foreground border border-border hover:bg-surface-hover',
-        ghost: 'text-muted hover:bg-surface-hover hover:text-foreground',
-        danger: 'bg-danger text-white hover:bg-danger/90',
+        primary: 'bg-brand text-white hover:bg-brand-dark',
+        secondary:
+          'border border-border-strong bg-surface text-foreground hover:bg-background',
+        ghost: 'text-gray-600 hover:bg-background hover:text-foreground',
+        danger: 'bg-danger text-white hover:bg-red-dark',
+        'ghost-danger': 'text-danger hover:bg-red-light',
       },
       size: {
-        sm: 'h-9 px-3',
-        md: 'h-11 px-4',
+        md: 'h-10 px-4 text-sm',
+        sm: 'h-8 px-3 text-sm',
         icon: 'size-9',
+        'icon-sm': 'size-8',
       },
     },
     defaultVariants: {

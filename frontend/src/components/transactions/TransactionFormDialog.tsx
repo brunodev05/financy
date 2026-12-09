@@ -193,8 +193,8 @@ function TransactionFields({ categories, transaction, onSaved }: TransactionFiel
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="EXPENSE">Despesa</SelectItem>
-                <SelectItem value="INCOME">Receita</SelectItem>
+                <SelectItem value="EXPENSE">Saida</SelectItem>
+                <SelectItem value="INCOME">Entrada</SelectItem>
               </SelectContent>
             </Select>
           )}

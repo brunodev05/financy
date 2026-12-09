@@ -1,4 +1,4 @@
-import { ArrowDownCircle, ArrowUpCircle, Pencil, Receipt, Trash2 } from 'lucide-react'
+import { CircleArrowDown, CircleArrowUp, Pencil, ReceiptText, Trash2 } from 'lucide-react'
 
 import { CategoryPill } from '@/components/categories/CategoryPill'
 import { Button } from '@/components/ui/button'
@@ -6,6 +6,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import type { Transaction } from '@/graphql/types'
 import { withAlpha } from '@/lib/color'
 import { centsToCurrency, formatDate } from '@/lib/format'
+import { findTagColor } from '@/lib/palette'
 import { cn } from '@/lib/utils'
 
 interface TransactionItemProps {
@@ -16,18 +17,26 @@ interface TransactionItemProps {
 
 export function TransactionItem({ transaction, onEdit, onDelete }: TransactionItemProps) {
   const isIncome = transaction.type === 'INCOME'
+  const TypeIcon = isIncome ? CircleArrowUp : CircleArrowDown
 
-  // o icone herda a cor da categoria; sem categoria, usa o tom do tipo
-  const accent = transaction.category?.color ?? (isIncome ? '#16a34a' : '#8e8e99')
+  // o icone herda o tom da categoria; sem categoria, usa o cinza neutro da paleta
+  const categoryColor = transaction.category?.color
+  const tag = categoryColor ? findTagColor(categoryColor) : undefined
+
+  const iconStyle = tag
+    ? { backgroundColor: tag.light, color: tag.dark }
+    : categoryColor
+      ? { backgroundColor: withAlpha(categoryColor, 0.14), color: categoryColor }
+      : { backgroundColor: '#E5E7EB', color: '#374151' }
 
   return (
     <li className="flex items-center gap-3 border-b border-border px-1 py-3.5 last:border-b-0">
       <span
         aria-hidden
         className="flex size-9 shrink-0 items-center justify-center rounded-lg"
-        style={{ backgroundColor: withAlpha(accent, 0.14), color: accent }}
+        style={iconStyle}
       >
-        <Receipt className="size-4" />
+        <ReceiptText className="size-4" />
       </span>
 
       <div className="min-w-0 flex-1">
@@ -43,7 +52,7 @@ export function TransactionItem({ transaction, onEdit, onDelete }: TransactionIt
         />
       ) : null}
 
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-1.5">
         <p
           className={cn(
             'text-sm font-semibold tabular-nums',
@@ -53,11 +62,10 @@ export function TransactionItem({ transaction, onEdit, onDelete }: TransactionIt
           {isIncome ? '+' : '-'} {centsToCurrency(transaction.amount)}
         </p>
 
-        {isIncome ? (
-          <ArrowUpCircle className="size-4 text-income" aria-hidden />
-        ) : (
-          <ArrowDownCircle className="size-4 text-expense" aria-hidden />
-        )}
+        <TypeIcon
+          className={cn('size-4', isIncome ? 'text-income' : 'text-expense')}
+          aria-label={isIncome ? 'Entrada' : 'Saida'}
+        />
       </div>
 
       {onEdit && onDelete ? (
@@ -78,11 +86,10 @@ export function TransactionItem({ transaction, onEdit, onDelete }: TransactionIt
             onConfirm={() => onDelete(transaction)}
             trigger={
               <Button
-                variant="ghost"
+                variant="ghost-danger"
                 size="icon"
                 type="button"
                 aria-label={`Excluir ${transaction.title}`}
-                className="hover:text-danger"
               >
                 <Trash2 />
               </Button>
