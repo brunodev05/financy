@@ -30,13 +30,13 @@ async function main() {
 
   const categories = await Promise.all(
     [
-      { name: 'Salario', color: '#16A34A' },
-      { name: 'Investimento', color: '#16A34A' },
-      { name: 'Alimentacao', color: '#2563EB' },
-      { name: 'Transporte', color: '#9333EA' },
-      { name: 'Mercado', color: '#EA580C' },
-      { name: 'Entretenimento', color: '#DB2777' },
-      { name: 'Utilidades', color: '#CA8A04' },
+      { name: 'Salario', color: '#16A34A', icon: 'briefcase-business' },
+      { name: 'Investimento', color: '#16A34A', icon: 'piggy-bank' },
+      { name: 'Alimentacao', color: '#2563EB', icon: 'utensils' },
+      { name: 'Transporte', color: '#9333EA', icon: 'car-front' },
+      { name: 'Mercado', color: '#EA580C', icon: 'shopping-cart' },
+      { name: 'Entretenimento', color: '#DB2777', icon: 'ticket' },
+      { name: 'Utilidades', color: '#CA8A04', icon: 'house' },
     ].map((category) => prisma.category.create({ data: { ...category, userId: user.id } })),
   )
 

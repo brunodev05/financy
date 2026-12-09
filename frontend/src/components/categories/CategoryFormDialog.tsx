@@ -1,4 +1,4 @@
-import { useMutation } from '@apollo/client/react'
+import { useMutation, useQuery } from '@apollo/client/react'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
@@ -10,13 +10,20 @@ import { Field, Input, Label } from '@/components/ui/field'
 import { ErrorState } from '@/components/ui/feedback'
 import {
   CREATE_CATEGORY,
+  GET_CATEGORY_ICONS,
   UPDATE_CATEGORY,
   type CreateCategoryData,
   type CreateCategoryVars,
   type UpdateCategoryData,
+  type GetCategoryIconsData,
   type UpdateCategoryVars,
 } from '@/graphql/operations'
 import type { Category } from '@/graphql/types'
+import {
+  CATEGORY_ICON_NAMES,
+  DEFAULT_CATEGORY_ICON,
+  getCategoryIcon,
+} from '@/lib/category-icons'
 import { getErrorMessage } from '@/lib/graphql-error'
 import { DEFAULT_TAG_COLOR, TAG_COLORS } from '@/lib/palette'
 import { cn } from '@/lib/utils'
@@ -24,6 +31,7 @@ import { cn } from '@/lib/utils'
 const categorySchema = z.object({
   name: z.string().trim().min(1, 'Informe o nome da categoria.').max(40, 'O nome e muito longo.'),
   color: z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Escolha uma cor valida.'),
+  icon: z.string().min(1, 'Escolha um icone.'),
 })
 
 type CategoryForm = z.infer<typeof categorySchema>
@@ -73,8 +81,20 @@ function CategoryFields({
     defaultValues: {
       name: category?.name ?? '',
       color: category?.color ?? DEFAULT_TAG_COLOR.base,
+      icon: category?.icon ?? DEFAULT_CATEGORY_ICON,
     },
   })
+
+  /*
+   * A API e a fonte da verdade sobre quais icones existem; o registro local so
+   * diz como desenhar cada um. Enquanto a query nao responde, usamos o registro
+   * inteiro para o seletor nao aparecer vazio.
+   */
+  const { data: iconsData } = useQuery<GetCategoryIconsData>(GET_CATEGORY_ICONS)
+
+  const iconNames = iconsData
+    ? CATEGORY_ICON_NAMES.filter((name) => iconsData.categoryIcons.includes(name))
+    : CATEGORY_ICON_NAMES
 
   const refetchQueries = ['GetCategories', 'GetTransactions']
 
@@ -113,6 +133,45 @@ function CategoryFields({
           {...register('name')}
         />
       </Field>
+
+      <Controller
+        control={control}
+        name="icon"
+        render={({ field }) => (
+          <div className="flex flex-col gap-2">
+            <Label>Icone</Label>
+            <div className="grid grid-cols-9 gap-1.5">
+              {iconNames.map((name) => {
+                const Icon = getCategoryIcon(name)
+                const isSelected = field.value === name
+
+                return (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-label={`Selecionar o icone ${name}`}
+                    aria-pressed={isSelected}
+                    onClick={() => field.onChange(name)}
+                    className={cn(
+                      'flex aspect-square items-center justify-center rounded-lg border transition-colors',
+                      isSelected
+                        ? 'border-brand bg-brand-light text-brand'
+                        : 'border-border text-muted hover:bg-background hover:text-foreground',
+                    )}
+                  >
+                    <Icon className="size-4" />
+                  </button>
+                )
+              })}
+            </div>
+            {errors.icon ? (
+              <p className="text-xs text-danger" role="alert">
+                {errors.icon.message}
+              </p>
+            ) : null}
+          </div>
+        )}
+      />
 
       <Controller
         control={control}

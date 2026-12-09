@@ -1,13 +1,15 @@
-import { CircleArrowDown, CircleArrowUp, Pencil, ReceiptText, Trash2 } from 'lucide-react'
+import { CircleArrowDown, CircleArrowUp, Pencil, Trash2 } from 'lucide-react'
 
+import { CategoryIcon } from '@/components/categories/CategoryIcon'
 import { CategoryPill } from '@/components/categories/CategoryPill'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import type { Transaction } from '@/graphql/types'
-import { withAlpha } from '@/lib/color'
 import { centsToCurrency, formatDate } from '@/lib/format'
-import { findTagColor } from '@/lib/palette'
 import { cn } from '@/lib/utils'
+
+/** Cinza da paleta, usado quando a transacao esta sem categoria. */
+const NO_CATEGORY_COLOR = '#6B7280'
 
 interface TransactionItemProps {
   transaction: Transaction
@@ -19,25 +21,12 @@ export function TransactionItem({ transaction, onEdit, onDelete }: TransactionIt
   const isIncome = transaction.type === 'INCOME'
   const TypeIcon = isIncome ? CircleArrowUp : CircleArrowDown
 
-  // o icone herda o tom da categoria; sem categoria, usa o cinza neutro da paleta
-  const categoryColor = transaction.category?.color
-  const tag = categoryColor ? findTagColor(categoryColor) : undefined
-
-  const iconStyle = tag
-    ? { backgroundColor: tag.light, color: tag.dark }
-    : categoryColor
-      ? { backgroundColor: withAlpha(categoryColor, 0.14), color: categoryColor }
-      : { backgroundColor: '#E5E7EB', color: '#374151' }
-
   return (
     <li className="flex items-center gap-3 border-b border-border px-1 py-3.5 last:border-b-0">
-      <span
-        aria-hidden
-        className="flex size-9 shrink-0 items-center justify-center rounded-lg"
-        style={iconStyle}
-      >
-        <ReceiptText className="size-4" />
-      </span>
+      <CategoryIcon
+        icon={transaction.category?.icon}
+        color={transaction.category?.color ?? NO_CATEGORY_COLOR}
+      />
 
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium text-foreground">{transaction.title}</p>

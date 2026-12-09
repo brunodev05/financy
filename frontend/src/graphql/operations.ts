@@ -24,6 +24,7 @@ const CATEGORY_FIELDS = gql`
     id
     name
     color
+    icon
     createdAt
     transactionsCount
   }
@@ -41,6 +42,7 @@ const TRANSACTION_FIELDS = gql`
       id
       name
       color
+      icon
     }
   }
 `
@@ -140,9 +142,16 @@ export const DELETE_CATEGORY = gql`
   }
 `
 
-export type GetCategoriesData = { categories: Category[] }
+export const GET_CATEGORY_ICONS = gql`
+  query GetCategoryIcons {
+    categoryIcons
+  }
+`
 
-export type CategoryInput = { name: string; color: string }
+export type GetCategoriesData = { categories: Category[] }
+export type GetCategoryIconsData = { categoryIcons: string[] }
+
+export type CategoryInput = { name: string; color: string; icon: string }
 export type CreateCategoryData = { createCategory: Category }
 export type CreateCategoryVars = { input: CategoryInput }
 export type UpdateCategoryData = { updateCategory: Category }

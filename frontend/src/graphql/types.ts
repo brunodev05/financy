@@ -12,6 +12,8 @@ export interface Category {
   id: string
   name: string
   color: string
+  /** Nome do icone no pacote Lucide. */
+  icon: string
   createdAt: string
   transactionsCount: number
 }
@@ -24,7 +26,7 @@ export interface Transaction {
   type: TransactionType
   date: string
   createdAt: string
-  category: Pick<Category, 'id' | 'name' | 'color'> | null
+  category: Pick<Category, 'id' | 'name' | 'color' | 'icon'> | null
 }
 
 export interface Summary {

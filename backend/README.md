@@ -70,10 +70,11 @@ src/
 - `User` 1—N `Transaction`
 - `Category` 1—N `Transaction` (opcional)
 
-Duas decisões que valem nota:
+Três decisões que valem nota:
 
 - **Valores em centavos.** `Transaction.amount` é um inteiro positivo em centavos, para não perder precisão com ponto flutuante. O sinal vem do campo `type` (`INCOME` ou `EXPENSE`).
 - **Excluir categoria não apaga transação.** A FK usa `onDelete: SetNull`, então a transação sobrevive e só fica sem categoria.
+- **Ícone da categoria é uma lista fechada.** `Category.icon` guarda o nome de um ícone da Lucide, validado contra `CATEGORY_ICONS`. A query `categoryIcons` expõe essa lista, então o front não precisa adivinhar nem duplicar a regra.
 
 ## Autenticação
 

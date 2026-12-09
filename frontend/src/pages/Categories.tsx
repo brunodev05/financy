@@ -3,6 +3,7 @@ import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
 import { CategoryFormDialog } from '@/components/categories/CategoryFormDialog'
+import { CategoryIcon } from '@/components/categories/CategoryIcon'
 import { CategoryPill } from '@/components/categories/CategoryPill'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
@@ -79,6 +80,8 @@ export function Categories() {
               key={category.id}
               className="flex items-center gap-3 rounded-card border border-border bg-surface p-4"
             >
+              <CategoryIcon icon={category.icon} color={category.color} />
+
               <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
                 <CategoryPill name={category.name} color={category.color} />
                 <p className="text-xs text-muted">

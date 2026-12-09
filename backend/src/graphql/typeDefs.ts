@@ -25,6 +25,8 @@ export const typeDefs = gql`
     id: ID!
     name: String!
     color: String!
+    "Nome do icone no pacote Lucide, por exemplo utensils."
+    icon: String!
     createdAt: DateTime!
     transactionsCount: Int!
   }
@@ -74,11 +76,13 @@ export const typeDefs = gql`
   input CreateCategoryInput {
     name: String!
     color: String
+    icon: String
   }
 
   input UpdateCategoryInput {
     name: String
     color: String
+    icon: String
   }
 
   input CreateTransactionInput {
@@ -98,6 +102,8 @@ export const typeDefs = gql`
   }
 
   type Query {
+    "Icones disponiveis para as categorias."
+    categoryIcons: [String!]!
     me: User
     categories: [Category!]!
     category(id: ID!): Category

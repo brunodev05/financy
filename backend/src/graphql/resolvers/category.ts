@@ -4,6 +4,7 @@ import { z } from 'zod'
 
 import { prisma } from '../../lib/prisma.js'
 import { requireAuth, type GraphQLContext } from '../context.js'
+import { CATEGORY_ICONS } from './category-icons.js'
 import { validate } from './validate.js'
 
 const HEX_COLOR = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
@@ -11,6 +12,7 @@ const HEX_COLOR = /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/
 const createCategorySchema = z.object({
   name: z.string().trim().min(1, 'Informe o nome da categoria.').max(40, 'O nome e muito longo.'),
   color: z.string().regex(HEX_COLOR, 'A cor precisa estar no formato hexadecimal.').optional(),
+  icon: z.enum(CATEGORY_ICONS, 'Icone invalido.').optional(),
 })
 
 const updateCategorySchema = createCategorySchema.partial()
@@ -42,6 +44,8 @@ function handleDuplicatedName(error: unknown): never {
 }
 
 export const categoryQueries = {
+  categoryIcons: () => [...CATEGORY_ICONS],
+
   categories: (_parent: unknown, _args: unknown, ctx: GraphQLContext) => {
     const userId = requireAuth(ctx)
 
