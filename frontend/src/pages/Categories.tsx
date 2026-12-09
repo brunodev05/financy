@@ -3,13 +3,13 @@ import { Pencil, Plus, Trash2 } from 'lucide-react'
 import { useState } from 'react'
 
 import { CategoryFormDialog } from '@/components/categories/CategoryFormDialog'
+import { CategoryPill } from '@/components/categories/CategoryPill'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import { EmptyState, ErrorState, LoadingState } from '@/components/ui/feedback'
 import {
   DELETE_CATEGORY,
   GET_CATEGORIES,
-  GET_TRANSACTIONS,
   type DeleteCategoryData,
   type DeleteCategoryVars,
   type GetCategoriesData,
@@ -27,7 +27,7 @@ export function Categories() {
     DeleteCategoryData,
     DeleteCategoryVars
   >(DELETE_CATEGORY, {
-    refetchQueries: [{ query: GET_CATEGORIES }, { query: GET_TRANSACTIONS }],
+    refetchQueries: ['GetCategories', 'GetTransactions'],
   })
 
   const categories = data?.categories ?? []
@@ -79,14 +79,8 @@ export function Categories() {
               key={category.id}
               className="flex items-center gap-3 rounded-card border border-border bg-surface p-4"
             >
-              <span
-                aria-hidden
-                className="size-10 shrink-0 rounded-full"
-                style={{ backgroundColor: category.color }}
-              />
-
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-medium text-foreground">{category.name}</p>
+              <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+                <CategoryPill name={category.name} color={category.color} />
                 <p className="text-xs text-muted">
                   {category.transactionsCount}{' '}
                   {category.transactionsCount === 1 ? 'transacao' : 'transacoes'}

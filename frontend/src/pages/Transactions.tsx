@@ -11,7 +11,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import {
   DELETE_TRANSACTION,
   GET_CATEGORIES,
-  GET_SUMMARY,
   GET_TRANSACTIONS,
   type DeleteTransactionData,
   type DeleteTransactionVars,
@@ -42,7 +41,7 @@ export function Transactions() {
     DeleteTransactionData,
     DeleteTransactionVars
   >(DELETE_TRANSACTION, {
-    refetchQueries: [{ query: GET_TRANSACTIONS }, { query: GET_SUMMARY }, { query: GET_CATEGORIES }],
+    refetchQueries: ['GetTransactions', 'GetSummary', 'GetCategories'],
   })
 
   const transactions = data?.transactions ?? NO_TRANSACTIONS

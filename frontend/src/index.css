@@ -9,26 +9,26 @@
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
 
   /* superficies */
-  --color-background: #09090b;
-  --color-surface: #131318;
-  --color-surface-hover: #1a1a21;
-  --color-border: #26262e;
+  --color-background: #f4f4f5;
+  --color-surface: #ffffff;
+  --color-surface-hover: #fafafa;
+  --color-border: #e9e9ec;
 
   /* texto */
-  --color-foreground: #f4f4f5;
-  --color-muted: #8b8b96;
+  --color-foreground: #18181b;
+  --color-muted: #8e8e99;
 
   /* marca */
-  --color-brand: #8b5cf6;
-  --color-brand-hover: #7c3aed;
-  --color-brand-soft: #8b5cf626;
+  --color-brand: #16a34a;
+  --color-brand-hover: #15803d;
+  --color-brand-soft: #16a34a14;
 
   /* semanticas */
-  --color-income: #22c55e;
-  --color-income-soft: #22c55e1f;
-  --color-expense: #f43f5e;
-  --color-expense-soft: #f43f5e1f;
-  --color-danger: #ef4444;
+  --color-income: #16a34a;
+  --color-income-soft: #dcfce7;
+  --color-expense: #dc2626;
+  --color-expense-soft: #fee2e2;
+  --color-danger: #dc2626;
 
   --radius-card: 0.875rem;
 }
@@ -39,7 +39,7 @@
   }
 
   html {
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
@@ -55,4 +55,9 @@
 @utility scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--color-border) transparent;
+}
+
+/* Rotulo pequeno em caixa alta usado nos titulos dos cards. */
+@utility card-label {
+  @apply text-[0.6875rem] font-medium uppercase tracking-wider text-muted;
 }

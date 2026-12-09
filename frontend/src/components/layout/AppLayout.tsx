@@ -1,5 +1,5 @@
-import { ArrowLeftRight, LayoutDashboard, LogOut, Tags, User as UserIcon } from 'lucide-react'
-import { NavLink, Outlet } from 'react-router-dom'
+import { LogOut } from 'lucide-react'
+import { Link, NavLink, Outlet } from 'react-router-dom'
 
 import { useAuth } from '@/hooks/use-auth'
 import { getInitials } from '@/lib/format'
@@ -7,62 +7,63 @@ import { cn } from '@/lib/utils'
 import { Logo } from './Logo'
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Dashboard', icon: LayoutDashboard, end: true },
-  { to: '/transacoes', label: 'Transacoes', icon: ArrowLeftRight, end: false },
-  { to: '/categorias', label: 'Categorias', icon: Tags, end: false },
-  { to: '/perfil', label: 'Perfil', icon: UserIcon, end: false },
+  { to: '/', label: 'Dashboard', end: true },
+  { to: '/transacoes', label: 'Transacoes', end: false },
+  { to: '/categorias', label: 'Categorias', end: false },
 ]
+
+function navClasses({ isActive }: { isActive: boolean }) {
+  return cn(
+    'rounded-lg px-3 py-2 text-sm transition-colors',
+    isActive ? 'font-semibold text-foreground' : 'text-muted hover:text-foreground',
+  )
+}
 
 export function AppLayout() {
   const { user, signOut } = useAuth()
 
   return (
     <div className="min-h-dvh bg-background">
-      <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-border bg-surface">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
           <Logo />
 
-          <nav aria-label="Navegacao principal" className="hidden items-center gap-1 md:flex">
-            {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                className={({ isActive }) =>
-                  cn(
-                    'flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                    isActive
-                      ? 'bg-brand-soft text-brand'
-                      : 'text-muted hover:bg-surface-hover hover:text-foreground',
-                  )
-                }
-              >
-                <Icon className="size-4" aria-hidden />
+          <nav aria-label="Navegacao principal" className="hidden items-center gap-2 md:flex">
+            {NAV_ITEMS.map(({ to, label, end }) => (
+              <NavLink key={to} to={to} end={end} className={navClasses}>
                 {label}
               </NavLink>
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block">
-              <p className="text-sm font-medium leading-tight text-foreground">{user?.name}</p>
-              <p className="text-xs leading-tight text-muted">{user?.email}</p>
-            </div>
-
-            {user?.avatarUrl ? (
-              <img
-                src={user.avatarUrl}
-                alt=""
-                className="size-9 rounded-full border border-border object-cover"
-              />
-            ) : (
-              <span
-                aria-hidden
-                className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand"
-              >
-                {getInitials(user?.name ?? '')}
+          <div className="flex items-center gap-2">
+            <Link
+              to="/perfil"
+              className="flex items-center gap-2 rounded-lg p-1 transition-colors hover:bg-surface-hover"
+              aria-label="Abrir perfil"
+            >
+              <span className="hidden text-right sm:block">
+                <span className="block text-sm font-medium leading-tight text-foreground">
+                  {user?.name}
+                </span>
+                <span className="block text-xs leading-tight text-muted">{user?.email}</span>
               </span>
-            )}
+
+              {user?.avatarUrl ? (
+                <img
+                  src={user.avatarUrl}
+                  alt=""
+                  className="size-9 rounded-full border border-border object-cover"
+                />
+              ) : (
+                <span
+                  aria-hidden
+                  className="flex size-9 items-center justify-center rounded-full bg-brand-soft text-sm font-semibold text-brand"
+                >
+                  {getInitials(user?.name ?? '')}
+                </span>
+              )}
+            </Link>
 
             <button
               type="button"
@@ -80,21 +81,8 @@ export function AppLayout() {
           aria-label="Navegacao principal"
           className="flex items-center gap-1 overflow-x-auto border-t border-border px-4 py-2 md:hidden scrollbar-thin"
         >
-          {NAV_ITEMS.map(({ to, label, icon: Icon, end }) => (
-            <NavLink
-              key={to}
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                cn(
-                  'flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors',
-                  isActive
-                    ? 'bg-brand-soft text-brand'
-                    : 'text-muted hover:bg-surface-hover hover:text-foreground',
-                )
-              }
-            >
-              <Icon className="size-4" aria-hidden />
+          {NAV_ITEMS.map(({ to, label, end }) => (
+            <NavLink key={to} to={to} end={end} className={navClasses}>
               {label}
             </NavLink>
           ))}

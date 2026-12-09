@@ -27,7 +27,11 @@ export function centsToInputValue(cents: number) {
 }
 
 export function formatDate(isoDate: string) {
-  return new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short' }).format(new Date(isoDate))
+  return new Intl.DateTimeFormat('pt-BR', {
+    day: '2-digit',
+    month: '2-digit',
+    year: '2-digit',
+  }).format(new Date(isoDate))
 }
 
 export function formatLongDate(isoDate: string) {
@@ -51,4 +55,18 @@ export function getInitials(name: string) {
   const [first = '', second = ''] = name.trim().split(/\s+/)
 
   return `${first.charAt(0)}${second.charAt(0)}`.toUpperCase() || '?'
+}
+
+/** Primeiro e ultimo instante do mes corrente, para os totais do dashboard. */
+export function getCurrentMonthRange() {
+  const now = new Date()
+  const from = new Date(now.getFullYear(), now.getMonth(), 1, 0, 0, 0)
+  const to = new Date(now.getFullYear(), now.getMonth() + 1, 0, 23, 59, 59)
+
+  return { from: from.toISOString(), to: to.toISOString() }
+}
+
+/** Nome do mes corrente, ex.: "dezembro". */
+export function getCurrentMonthName() {
+  return new Intl.DateTimeFormat('pt-BR', { month: 'long' }).format(new Date())
 }

@@ -1,8 +1,10 @@
-import { ArrowDownLeft, ArrowUpRight, Pencil, Trash2 } from 'lucide-react'
+import { ArrowDownCircle, ArrowUpCircle, Pencil, Receipt, Trash2 } from 'lucide-react'
 
+import { CategoryPill } from '@/components/categories/CategoryPill'
 import { Button } from '@/components/ui/button'
 import { ConfirmDialog } from '@/components/ui/confirm-dialog'
 import type { Transaction } from '@/graphql/types'
+import { withAlpha } from '@/lib/color'
 import { centsToCurrency, formatDate } from '@/lib/format'
 import { cn } from '@/lib/utils'
 
@@ -14,51 +16,52 @@ interface TransactionItemProps {
 
 export function TransactionItem({ transaction, onEdit, onDelete }: TransactionItemProps) {
   const isIncome = transaction.type === 'INCOME'
-  const Icon = isIncome ? ArrowUpRight : ArrowDownLeft
+
+  // o icone herda a cor da categoria; sem categoria, usa o tom do tipo
+  const accent = transaction.category?.color ?? (isIncome ? '#16a34a' : '#8e8e99')
 
   return (
-    <li className="flex items-center gap-3 border-b border-border px-1 py-3 last:border-b-0">
+    <li className="flex items-center gap-3 border-b border-border px-1 py-3.5 last:border-b-0">
       <span
         aria-hidden
-        className={cn(
-          'flex size-10 shrink-0 items-center justify-center rounded-full',
-          isIncome ? 'bg-income-soft text-income' : 'bg-expense-soft text-expense',
-        )}
+        className="flex size-9 shrink-0 items-center justify-center rounded-lg"
+        style={{ backgroundColor: withAlpha(accent, 0.14), color: accent }}
       >
-        <Icon className="size-4" />
+        <Receipt className="size-4" />
       </span>
 
       <div className="min-w-0 flex-1">
-        <p className="truncate font-medium text-foreground">{transaction.title}</p>
-        <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted">
-          <span>{formatDate(transaction.date)}</span>
-          {transaction.category ? (
-            <>
-              <span aria-hidden>&middot;</span>
-              <span className="inline-flex items-center gap-1.5">
-                <span
-                  aria-hidden
-                  className="size-2 rounded-full"
-                  style={{ backgroundColor: transaction.category.color }}
-                />
-                {transaction.category.name}
-              </span>
-            </>
-          ) : null}
-        </div>
+        <p className="truncate text-sm font-medium text-foreground">{transaction.title}</p>
+        <p className="mt-0.5 text-xs text-muted">{formatDate(transaction.date)}</p>
       </div>
 
-      <p
-        className={cn(
-          'shrink-0 text-sm font-semibold tabular-nums',
-          isIncome ? 'text-income' : 'text-expense',
+      {transaction.category ? (
+        <CategoryPill
+          name={transaction.category.name}
+          color={transaction.category.color}
+          className="hidden sm:inline-flex"
+        />
+      ) : null}
+
+      <div className="flex shrink-0 items-center gap-2">
+        <p
+          className={cn(
+            'text-sm font-semibold tabular-nums',
+            isIncome ? 'text-income' : 'text-foreground',
+          )}
+        >
+          {isIncome ? '+' : '-'} {centsToCurrency(transaction.amount)}
+        </p>
+
+        {isIncome ? (
+          <ArrowUpCircle className="size-4 text-income" aria-hidden />
+        ) : (
+          <ArrowDownCircle className="size-4 text-expense" aria-hidden />
         )}
-      >
-        {isIncome ? '+' : '-'} {centsToCurrency(transaction.amount)}
-      </p>
+      </div>
 
       {onEdit && onDelete ? (
-        <div className="flex shrink-0 items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1 pl-1">
           <Button
             variant="ghost"
             size="icon"

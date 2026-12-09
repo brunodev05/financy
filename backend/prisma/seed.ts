@@ -30,11 +30,13 @@ async function main() {
 
   const categories = await Promise.all(
     [
-      { name: 'Salario', color: '#22C55E' },
-      { name: 'Alimentacao', color: '#F97316' },
-      { name: 'Moradia', color: '#8B5CF6' },
-      { name: 'Transporte', color: '#3B82F6' },
-      { name: 'Lazer', color: '#EC4899' },
+      { name: 'Salario', color: '#16A34A' },
+      { name: 'Investimento', color: '#0D9488' },
+      { name: 'Alimentacao', color: '#4F6AF0' },
+      { name: 'Transporte', color: '#8B5CF6' },
+      { name: 'Mercado', color: '#F97316' },
+      { name: 'Entretenimento', color: '#EC4899' },
+      { name: 'Utilidades', color: '#EAB308' },
     ].map((category) => prisma.category.create({ data: { ...category, userId: user.id } })),
   )
 
@@ -42,13 +44,14 @@ async function main() {
 
   await prisma.transaction.createMany({
     data: [
-      { title: 'Salario de novembro', amount: 750000, type: 'INCOME', date: daysAgo(20), categoryId: byName('Salario'), userId: user.id },
-      { title: 'Freelance landing page', amount: 120000, type: 'INCOME', date: daysAgo(12), categoryId: byName('Salario'), userId: user.id },
-      { title: 'Aluguel', amount: 210000, type: 'EXPENSE', date: daysAgo(18), categoryId: byName('Moradia'), userId: user.id },
-      { title: 'Mercado do mes', amount: 86500, type: 'EXPENSE', date: daysAgo(15), categoryId: byName('Alimentacao'), userId: user.id },
-      { title: 'Combustivel', amount: 32000, type: 'EXPENSE', date: daysAgo(9), categoryId: byName('Transporte'), userId: user.id },
-      { title: 'Cinema', amount: 9000, type: 'EXPENSE', date: daysAgo(5), categoryId: byName('Lazer'), userId: user.id },
-      { title: 'Almoco com a equipe', amount: 12750, type: 'EXPENSE', date: daysAgo(2), categoryId: byName('Alimentacao'), userId: user.id },
+      { title: 'Pagamento de Salario', amount: 425000, type: 'INCOME', date: daysAgo(1), categoryId: byName('Salario'), userId: user.id },
+      { title: 'Jantar no Restaurante', amount: 8950, type: 'EXPENSE', date: daysAgo(2), categoryId: byName('Alimentacao'), userId: user.id },
+      { title: 'Posto de Gasolina', amount: 10000, type: 'EXPENSE', date: daysAgo(3), categoryId: byName('Transporte'), userId: user.id },
+      { title: 'Compras no Mercado', amount: 15680, type: 'EXPENSE', date: daysAgo(4), categoryId: byName('Mercado'), userId: user.id },
+      { title: 'Retorno de Investimento', amount: 34025, type: 'INCOME', date: daysAgo(6), categoryId: byName('Investimento'), userId: user.id },
+      { title: 'Conta de Luz', amount: 18430, type: 'EXPENSE', date: daysAgo(9), categoryId: byName('Utilidades'), userId: user.id },
+      { title: 'Assinatura de Streaming', amount: 5590, type: 'EXPENSE', date: daysAgo(12), categoryId: byName('Entretenimento'), userId: user.id },
+      { title: 'Aluguel', amount: 180000, type: 'EXPENSE', date: daysAgo(14), categoryId: byName('Utilidades'), userId: user.id },
     ],
   })
 

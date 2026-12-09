@@ -11,9 +11,6 @@ import { ErrorState } from '@/components/ui/feedback'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import {
   CREATE_TRANSACTION,
-  GET_CATEGORIES,
-  GET_SUMMARY,
-  GET_TRANSACTIONS,
   UPDATE_TRANSACTION,
   type CreateTransactionData,
   type CreateTransactionVars,
@@ -121,11 +118,8 @@ function TransactionFields({ categories, transaction, onSaved }: TransactionFiel
         },
   })
 
-  const refetchQueries = [
-    { query: GET_TRANSACTIONS },
-    { query: GET_SUMMARY },
-    { query: GET_CATEGORIES },
-  ]
+  // por nome, para atualizar tambem o resumo filtrado por mes do dashboard
+  const refetchQueries = ['GetTransactions', 'GetSummary', 'GetCategories']
 
   const [createTransaction] = useMutation<CreateTransactionData, CreateTransactionVars>(
     CREATE_TRANSACTION,

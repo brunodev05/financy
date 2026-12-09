@@ -13,10 +13,10 @@ interface AuthLayoutProps {
 export function AuthLayout({ title, subtitle, children, footer }: AuthLayoutProps) {
   return (
     <div className="relative flex min-h-dvh items-center justify-center overflow-hidden px-4 py-10">
-      {/* brilho roxo de fundo, puramente decorativo */}
+      {/* brilho verde de fundo, puramente decorativo */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/2 size-[32rem] -translate-x-1/2 rounded-full bg-brand/20 blur-[120px]"
+        className="pointer-events-none absolute -top-40 left-1/2 size-[32rem] -translate-x-1/2 rounded-full bg-brand/10 blur-[120px]"
       />
 
       <div className="relative w-full max-w-sm">

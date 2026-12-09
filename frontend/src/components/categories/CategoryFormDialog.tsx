@@ -10,8 +10,6 @@ import { Field, Input, Label } from '@/components/ui/field'
 import { ErrorState } from '@/components/ui/feedback'
 import {
   CREATE_CATEGORY,
-  GET_CATEGORIES,
-  GET_TRANSACTIONS,
   UPDATE_CATEGORY,
   type CreateCategoryData,
   type CreateCategoryVars,
@@ -24,17 +22,17 @@ import { cn } from '@/lib/utils'
 
 /** Paleta sugerida; o usuario tambem pode escolher qualquer cor no seletor. */
 const PRESET_COLORS = [
+  '#16A34A',
+  '#4F6AF0',
   '#8B5CF6',
-  '#22C55E',
   '#F97316',
-  '#3B82F6',
   '#EC4899',
   '#EAB308',
-  '#14B8A6',
-  '#F43F5E',
+  '#0EA5E9',
+  '#DC2626',
 ]
 
-const DEFAULT_COLOR = '#8B5CF6'
+const DEFAULT_COLOR = '#16A34A'
 
 const categorySchema = z.object({
   name: z.string().trim().min(1, 'Informe o nome da categoria.').max(40, 'O nome e muito longo.'),
@@ -91,7 +89,7 @@ function CategoryFields({
     },
   })
 
-  const refetchQueries = [{ query: GET_CATEGORIES }, { query: GET_TRANSACTIONS }]
+  const refetchQueries = ['GetCategories', 'GetTransactions']
 
   const [createCategory] = useMutation<CreateCategoryData, CreateCategoryVars>(CREATE_CATEGORY, {
     refetchQueries,
