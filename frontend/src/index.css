@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens do tema.
+ * Toda a identidade visual do Financy vive aqui: trocando estes valores a
+ * aplicacao inteira acompanha, sem precisar mexer em componente nenhum.
+ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* superficies */
+  --color-background: #09090b;
+  --color-surface: #131318;
+  --color-surface-hover: #1a1a21;
+  --color-border: #26262e;
+
+  /* texto */
+  --color-foreground: #f4f4f5;
+  --color-muted: #8b8b96;
+
+  /* marca */
+  --color-brand: #8b5cf6;
+  --color-brand-hover: #7c3aed;
+  --color-brand-soft: #8b5cf626;
+
+  /* semanticas */
+  --color-income: #22c55e;
+  --color-income-soft: #22c55e1f;
+  --color-expense: #f43f5e;
+  --color-expense-soft: #f43f5e1f;
+  --color-danger: #ef4444;
+
+  --radius-card: 0.875rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  /* o foco precisa ficar visivel em todos os controles navegaveis por teclado */
+  :focus-visible {
+    @apply outline-brand outline-2 outline-offset-2;
+  }
+}
+
+@utility scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) transparent;
+}
